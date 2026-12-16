@@ -63,7 +63,7 @@ Sobre el espacio libre se crea una nueva partición de tipo **Primaria**.
  
 Para la partición raíz (`/`) se introducen **12 GB**. Se repite el proceso para el swap (3 GB) y para `/home` (el resto del disco).
  
-![Tamaño de la partición](img/Captura6_1.png)
+![Tamaño de la partición](img/Captura6.1.png)
  
 ## 11. Resumen final del particionado
  
@@ -88,7 +88,6 @@ Se deja la réplica por defecto, **`deb.debian.org`**.
  
 Se responde **No** para no enviar estadísticas anónimas.
  
-![Configuración de popularity-contest](img/capturapopularidad.png)
  
 ## 14. Selección de programas (tasksel)
  
@@ -98,7 +97,7 @@ Se marcan únicamente:
 - [x] **SSH server**
 - [x] **Utilidades estándar del sistema**
  
-![Selección de programas](img/capturaprogramasbien.png)
+![Selección de programas](img/paquetes.png)
  
 ## 15. Cargador de arranque (GRUB)
  

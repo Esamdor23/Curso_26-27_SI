@@ -24,7 +24,7 @@ Desde el terminal de la máquina con entorno gráfico se genera una clave de tip
 ssh-keygen -t ed25519
 ```
  
-![Comando ssh-keygen](img/Captura_de_pantalla_2026-12-16_115926.png)
+![Comando ssh-keygen](img/keygen.png)
  
 ---
  
@@ -36,7 +36,7 @@ Se pulsa **Enter** para aceptar la ruta por defecto (`/home/eamafer2305/.ssh/id_
 - La clave pública: `~/.ssh/id_ed25519.pub`
 - La huella (fingerprint) y la imagen *randomart*.
  
-![Generación de la clave](img/Captura_de_pantalla_2026-12-16_120055.png)
+![Generación de la clave](img/clave.png)
  
 ---
  
@@ -53,7 +53,7 @@ cat id_ed25519.pub
 - `id_ed25519` → clave **privada** (permisos `-rw-------`, no se comparte nunca).
 - `id_ed25519.pub` → clave **pública** (permisos `-rw-r--r--`, es la que se copia al servidor).
  
-![Contenido del directorio .ssh](img/Captura_de_pantalla_2026-12-16_120647.png)
+![Contenido del directorio .ssh](img/publica.png)
  
 ---
  
@@ -69,7 +69,7 @@ Resultado: `ssh.service` aparece **enabled** y **active (running)**, escuchando 
  
 > Nota: en esta máquina `cd .ssh` falla con *"No existe el fichero o el directorio"* porque el usuario aún no ha creado su carpeta `~/.ssh` (se crea automáticamente al copiar la clave pública o al ejecutar `ssh-keygen`).
  
-![Estado del servicio sshd](img/Captura_de_pantalla_2026-12-16_120919.png)
+![Estado del servicio sshd](img/systemctls.png)
  
 ---
  
@@ -88,8 +88,11 @@ ssh: connect to host 172.20.1.23 port 22: Network is unreachable
 ```
  
 Esto indica que el cliente **no tiene ruta de red** hacia esa IP.
+Sim embargo el cliente si tiene el sshd enabled.
  
-![Error en ssh-copy-id](img/Captura_de_pantalla_2026-12-16_121540.png
+![Error en ssh-copy-id](img/error.png)
+
+![Systemctl cliente](img/systemctlc.png)
  
 ---
 

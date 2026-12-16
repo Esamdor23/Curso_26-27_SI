@@ -39,7 +39,7 @@ El sistema detecta dos interfaces. Se elige la primera, **`ens18`**, como interf
  
 **Nombre de la máquina:** `web01`, corto y descriptivo de su función.
  
-![Nombre de la máquina](img/captura3.png)
+![Nombre de la máquina](img/captura3s.png)
  
 **Nombre de dominio:** se deja **vacío**, porque no es una red con dominio propio.
  
