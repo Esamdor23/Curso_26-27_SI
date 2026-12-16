@@ -3,14 +3,13 @@
 > @autor Esteban Amador Fernández
 Guía paso a paso de la instalación de `web01`, una máquina virtual (QEMU/Proxmox) pensada para desarrollar páginas web.
  
-> **Nota sobre las imágenes:** las capturas se cargan desde la carpeta `img/`, que está junto a este archivo en `Ejercicios/Unidad-03/Instalacion-so/`.
  
 ## Resumen de decisiones
  
 | Aspecto | Decisión |
 |---|---|
 | Distribución | Debian 13 "Trixie" amd64 (DVD) |
-| Arranque / tabla de particiones | BIOS (legacy) con MBR; no se necesita partición EFI |
+|i Arranque / tabla de particiones | BIOS (legacy) con MBR; no se necesita partición EFI |
 | Recursos de la VM | 2 vCPU / 2 GB RAM / 25,8 GB de disco |
 | Nombre del equipo | `web01` |
 | Contraseña de root | Vacía (root desactivado, administración con `sudo`) |
@@ -18,16 +17,9 @@ Guía paso a paso de la instalación de `web01`, una máquina virtual (QEMU/Prox
 | Software | Servidor web + servidor SSH + utilidades estándar (sin escritorio) |
  
 ---
- 
-## 1. Arrancar el instalador
- 
-1. Apaga la VM y comprueba en *Hardware* que el ISO de Debian 13 está en la unidad CD/DVD.
-2. En *Options → Boot Order* pon el CD/DVD antes que el disco.
-3. Arranca la VM y, en el menú inicial, elige **Install** (modo texto, no *Graphical install*).
- 
-*(Este paso no tiene captura.)*
- 
-## 2. Idioma, país y teclado
+
+  
+## 1. Idioma, país y teclado
  
 Selecciona el idioma del proceso de instalación. Elige **Español**, ya que es también el idioma por defecto del sistema instalado.
  
@@ -37,13 +29,13 @@ Selecciona el idioma del proceso de instalación. Elige **Español**, ya que es 
  
 Después elige país **España** y distribución de teclado **Español**.
  
-## 3. Configurar la red
+## 2. Configurar la red
  
 El sistema detecta dos interfaces. Se elige la primera, **`ens18`**, como interfaz primaria. La configuración se obtiene por DHCP.
  
 ![Interfaz de red primaria](img/capturared2.png)
  
-## 4. Nombre de la máquina y dominio
+## 3. Nombre de la máquina y dominio
  
 **Nombre de la máquina:** `web01`, corto y descriptivo de su función.
  
@@ -53,34 +45,34 @@ El sistema detecta dos interfaces. Se elige la primera, **`ens18`**, como interf
  
 ![Nombre de dominio](img/captura3dominio.png)
  
-## 5. Contraseña de root y usuario
+## 4. Contraseña de root y usuario
  
 *(Sin captura.)*
  
 - **Contraseña de root:** dejarla **vacía**. Así se deshabilita la cuenta root y el instalador añade a tu usuario al grupo `sudo`.
 - **Nombre completo / usuario:** `eamafer2305`, con su contraseña.
  
-## 6. Zona horaria
+## 5. Zona horaria
  
 Selecciona **Península**.
  
 ![Zona horaria](img/capturahora.png)
  
-## 7. Particionado de discos
+## 6. Particionado de discos
  
-### 7.1 Método
+### 6.1 Método
  
 Elige **Manual**, para controlar el tamaño de cada partición.
  
 ![Método de particionado](img/capturaParticionado.png)
  
-### 7.2 Disco sin particionar
+### 6.2 Disco sin particionar
  
 Se selecciona el disco `SCSI1 (0,0,0) (sda) - 25,8 GB QEMU HARDDISK` y se crea una tabla de particiones nueva (MBR).
  
 ![Resumen del disco vacío](img/capturaparticionado1.png)
  
-### 7.3 Crear las particiones
+### 6.3 Crear las particiones
  
 Se crean cuatro particiones **primarias**. Al crear cada una, el instalador pregunta el tamaño:
  
@@ -100,7 +92,7 @@ Se crean cuatro particiones **primarias**. Al crear cada una, el instalador preg
  
 **Partición 4: `/var`, 7,8 GB.** ext4 transaccional, punto de montaje `/var`. Aquí viven los logs, las webs (`/var/www`) y las bases de datos.
  
-### 7.4 Resumen final
+### 6.4 Resumen final
  
 ```
 SCSI1 (0,0,0) (sda) - 25,8 GB QEMU QEMU HARDDISK
@@ -116,21 +108,21 @@ Selecciona **Finalizar el particionado y escribir los cambios en el disco** y co
  
 > No hay partición EFI porque la VM arranca en modo BIOS con tabla MBR.
  
-## 8. Gestor de paquetes
+## 87 Gestor de paquetes
  
-### 8.1 Medios de instalación adicionales
+### 7.1 Medios de instalación adicionales
  
 Cuando pregunta si quieres analizar más medios, responde **No**.
  
 ![Analizar medios adicionales](img/capturaleerextra.png)
  
-### 8.2 Réplica de Debian
+### 7.2 Réplica de Debian
  
 Elige país **España** y la réplica **`deb.debian.org`**.
  
 ![Réplica de Debian](img/Capturapaquetes.png)
  
-## 9. Selección de programas (tasksel)
+## 8. Selección de programas (tasksel)
  
 Este es el paso clave para que el sistema **no tenga entorno gráfico**. Con la barra espaciadora:
  
@@ -139,15 +131,14 @@ Este es el paso clave para que el sistema **no tenga entorno gráfico**. Con la 
  
 ![Selección de programas](img/CapturaProgramas.png)
  
-> En la captura original GNOME aparecía marcado `[*]` y *web server* desmarcado. Para el servidor de desarrollo hay que dejarlo al revés, como se indica arriba.
  
-## 10. Cargador de arranque GRUB
+## 9. Cargador de arranque GRUB
  
 Responde **Sí** a instalar GRUB en el disco principal y selecciona **`/dev/sda`**.
  
 ![Instalar GRUB](img/CapturaGrubsda.png)
  
-## 11. Finalizar la instalación
+## 10. Finalizar la instalación
  
 Cuando aparece *Instalación completada*, **expulsa el ISO** de la VM (*Hardware → CD/DVD Drive → Do not use any media*) y pulsa **Continuar** para reiniciar.
  
