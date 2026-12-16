@@ -9,14 +9,14 @@ En este documento se encontrará el proceso de instalación de un sistema Operat
 ## 1. Menú inicial
  
 Se arranca la VM desde la ISO y se elige el idioma **Español** en el menú inicial.
- 
-*(Sin captura)*
+
+![Inicio](./img/captura1.png)
  
 ## 2. Idioma, país y teclado
  
 Idioma **Español**, país **España** y teclado **Español**.
  
-*(Sin captura)*
+![Idioma](./img/captura2.png)
  
 ## 3. Configuración de la red
  
@@ -33,8 +33,7 @@ Nombre de la máquina: **`inst-eamafer2305`**. El dominio se deja vacío.
 ## 5. Contraseña de root
  
 Se establece una contraseña para la cuenta de superusuario (root).
- 
-*(Sin captura)*
+ Aunque lo recomendable es dejarlo sin contraseña.
  
 ## 6. Creación del usuario
  
@@ -46,7 +45,7 @@ Nombre completo: **Esteban**. Nombre de usuario: **`eamafer2305`**.
  
 Se elige la contraseña del usuario y se repite para verificarla.
  
-![Contraseña del nuevo usuario](img/captura5_1Contraseña.png)
+![Contraseña del nuevo usuario](img/captura5.1Contraseña.png)
  
 ## 8. Particionado manual: disco sin particiones
  
@@ -77,26 +76,21 @@ Para la partición raíz (`/`) se introducen **12 GB**. Se repite el proceso par
 ![Resumen final del particionado](img/Captura6particionadoFin.png)
  
 Se selecciona *Finalizar el particionado y escribir los cambios en el disco*.
+
  
-## 12. Instalación del sistema base
- 
-El instalador extrae e instala los paquetes del sistema base en las particiones creadas.
- 
-![Instalando el sistema base](img/captura8.png)
- 
-## 13. Réplica de Debian
+## 12. Réplica de Debian
  
 Se deja la réplica por defecto, **`deb.debian.org`**.
  
 ![Selección de la réplica](img/Capturapaquetes.png)
  
-## 14. Encuesta de uso de paquetes (popularity-contest)
+## 13. Encuesta de uso de paquetes (popularity-contest)
  
 Se responde **No** para no enviar estadísticas anónimas.
  
 ![Configuración de popularity-contest](img/capturapopularidad.png)
  
-## 15. Selección de programas (tasksel)
+## 14. Selección de programas (tasksel)
  
 Se marcan únicamente:
  
@@ -106,23 +100,17 @@ Se marcan únicamente:
  
 ![Selección de programas](img/capturaprogramasbien.png)
  
-## 16. Cargador de arranque (GRUB)
+## 15. Cargador de arranque (GRUB)
  
 Se acepta instalar **GRUB** en el disco principal (`/dev/sda`).
  
-*(Sin captura)*
+![GRUB](./img/grub.png)
  
-## 17. Finalización de la instalación
+## 16. Finalización de la instalación
  
-El instalador termina de configurar los últimos paquetes (por ejemplo `spice-vdagent`).
+El instalador termina de configurar los últimos paquetes y nos aparece que la instalación se ha terminado.
  
-![Finalizando la instalación](img/capturafin.png)
- 
-## 18. Primer arranque
- 
-Tras reiniciar aparece la pantalla de inicio de sesión de GNOME con el usuario **`eamafer2305`**, lo que confirma que la instalación se completó correctamente.
- 
-![Pantalla de inicio de sesión](img/capturafinfin.png)
+![Pantalla de inicio de sesión](img/fin.png)
  
 ---
  

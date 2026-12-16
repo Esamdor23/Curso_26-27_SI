@@ -1,8 +1,6 @@
-
-Debian13 sin entorno
- · MD
 # Instalación de Debian 13 "Trixie" sin entorno gráfico (servidor de desarrollo web)
- 
+
+> @autor Esteban Amador Fernández
 Guía paso a paso de la instalación de `web01`, una máquina virtual (QEMU/Proxmox) pensada para desarrollar páginas web.
  
 > **Nota sobre las imágenes:** las capturas se cargan desde la carpeta `img/`, que está junto a este archivo en `Ejercicios/Unidad-03/Instalacion-so/`.
