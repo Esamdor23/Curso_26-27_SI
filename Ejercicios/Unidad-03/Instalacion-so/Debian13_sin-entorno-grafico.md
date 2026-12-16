@@ -31,7 +31,7 @@ Después elige país **España** y distribución de teclado **Español**.
  
 ## 2. Configurar la red
  
-El sistema detecta dos interfaces. Se elige la primera, **`ens18`**, como interfaz primaria. La configuración se obtiene por DHCP.
+El sistema detecta dos interfaces. Se elige la primera, **`ens18`**, ya que es la que nos recomendó el profesor.
  
 ![Interfaz de red primaria](img/capturared2.png)
  
@@ -46,8 +46,6 @@ El sistema detecta dos interfaces. Se elige la primera, **`ens18`**, como interf
 ![Nombre de dominio](img/captura3dominio.png)
  
 ## 4. Contraseña de root y usuario
- 
-*(Sin captura.)*
  
 - **Contraseña de root:** dejarla **vacía**. Así se deshabilita la cuenta root y el instalador añade a tu usuario al grupo `sudo`.
 - **Nombre completo / usuario:** `eamafer2305`, con su contraseña.
@@ -82,15 +80,15 @@ Se crean cuatro particiones **primarias**. Al crear cada una, el instalador preg
  
 ![Partición raíz](img/Capturaroot.png)
  
-**Partición 2: swap, 3 GB.** Se usa como *área de intercambio*.
+**Partición 2: swap, 3 GB.** Se usa como *área de intercambio*. Se elije 3 porque es 1,5 veces la ram, si pasara de 8 se dejaría 8-10 GB.
  
 ![Partición swap](img/Capturaswap.png)
  
-**Partición 3: `/home`, 5 GB.** ext4 transaccional, punto de montaje `/home`.
+**Partición 3: `/home`, 5 GB.** ext4 transaccional, punto de montaje `/home`. Se deja un poco para el usuario.
  
 ![Partición /home](img/Capturahome.png)
  
-**Partición 4: `/var`, 7,8 GB.** ext4 transaccional, punto de montaje `/var`. Aquí viven los logs, las webs (`/var/www`) y las bases de datos.
+**Partición 4: `/var`, 7,8 GB.** ext4 transaccional, punto de montaje `/var`. Aquí viven los logs, las webs (`/var/www`) y las bases de datos. Es var ya que es variable por si necesita más espacio.
  
 ### 6.4 Resumen final
  

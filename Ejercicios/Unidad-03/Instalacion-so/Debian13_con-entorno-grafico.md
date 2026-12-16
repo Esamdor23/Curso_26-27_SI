@@ -49,7 +49,7 @@ Se elige la contraseña del usuario y se repite para verificarla.
  
 ## 8. Particionado manual: disco sin particiones
  
-Se elige el particionado manual. El disco `SCSI1 (0,0,0) (sda)` de 25,8 GB aparece con todo el espacio libre.
+Se elige el particionado manual. El disco `SCSI1 (0,0,0) (sda)` de 25,8 GB aparece con todo el espacio libre, ya que es el disco que tenemos.
  
 ![Disco con espacio libre](img/CAPTURA6inicio.png)
  
@@ -61,7 +61,9 @@ Sobre el espacio libre se crea una nueva partición de tipo **Primaria**.
  
 ## 10. Tamaño de la partición
  
-Para la partición raíz (`/`) se introducen **12 GB**. Se repite el proceso para el swap (3 GB) y para `/home` (el resto del disco).
+Para la partición raíz (`/`) se introducen **12 GB**, ya que se recomienda que tenga espacio suficiente el para actualizaciones. 
+Se repite el proceso para el swap (3 GB), se usa 3GB porque tiene 2GB de ram y lo óptimo es x1,5 la ram.
+Y para `/home` el resto del disco.
  
 ![Tamaño de la partición](img/Captura6.1.png)
  
